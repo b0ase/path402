@@ -54,4 +54,11 @@ apps/clawminer/clawminer-tray
 apps/clawminer/run/
 apps/clawminer/provision/apks/
 apps/clawminer/android/gradle/wrapper/Projects.code-workspace
+
+# Smithery / MCP registry credentials (never commit — these are auth tokens)
+.mcpregistry_github_token
+.mcpregistry_registry_token
+**/.mcpregistry_github_token
+**/.mcpregistry_registry_token
+.smithery/
 *.code-workspace
