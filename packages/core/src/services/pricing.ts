@@ -14,9 +14,25 @@ import {
 import { MIN_SUPPLY, DEFAULT_SERVING_PARTICIPATION } from "../constants.js";
 
 /**
- * Calculate the price for the next buyer given current supply
+ * Calculate the price for the next buyer given current supply.
+ *
+ * Returns null when:
+ *   - supply >= rules.maxSupply (issuer declared no tokens beyond this point), OR
+ *   - rules.model === MARKET (no algorithmic price; caller must consult order book)
+ *
+ * Path402 does NOT impose pricing or supply rules. This function reflects
+ * whatever the issuer declared. If the issuer left maxSupply undeclared,
+ * the function never returns null for cap reasons.
  */
-export function calculatePrice(rules: PricingRules, supply: number): number {
+export function calculatePrice(rules: PricingRules, supply: number): number | null {
+  if (rules.model === PricingModel.MARKET) {
+    return null;                            // use OrderBook, not a formula
+  }
+
+  if (rules.maxSupply !== undefined && supply >= rules.maxSupply) {
+    return null;                            // issuer says no token at this position
+  }
+
   const n = Math.max(supply, MIN_SUPPLY);
 
   switch (rules.model) {
@@ -44,6 +60,13 @@ export function calculatePrice(rules: PricingRules, supply: number): number {
     default:
       return rules.basePrice;
   }
+}
+
+/**
+ * Check whether this content's token supply is exhausted.
+ */
+export function isSupplyExhausted(rules: PricingRules, supply: number): boolean {
+  return rules.maxSupply !== undefined && supply >= rules.maxSupply;
 }
 
 /**
@@ -80,13 +103,15 @@ export function estimateROI(
   servingParticipation: number = DEFAULT_SERVING_PARTICIPATION
 ): number {
   const pricePaid = calculatePrice(pricingRules, buyerPosition);
-  if (pricePaid === 0) return 0;
+  if (pricePaid === null || pricePaid === 0) return 0;
 
   let totalServingRevenue = 0;
 
-  // Sum expected serving revenue from all future buyers
+  // Sum expected serving revenue from all future buyers up to either
+  // estimatedTotalSupply or the maxSupply cap, whichever comes first.
   for (let k = buyerPosition + 1; k <= estimatedTotalSupply; k++) {
     const txPrice = calculatePrice(pricingRules, k);
+    if (txPrice === null) break;          // supply cap hit; no more buyers
     const issuerShare = calculateIssuerShare(revenueRules, k);
     const nodePool = txPrice * (1 - issuerShare);
     const activeServers = Math.max(1, Math.round(servingParticipation * k));
@@ -102,7 +127,8 @@ export function estimateROI(
 export function generatePriceSchedule(
   rules: PricingRules,
   points: number[] = [1, 5, 10, 50, 100, 500, 1000, 5000, 10000]
-): Array<{ supply: number; price: number }> {
+): Array<{ supply: number; price: number | null }> {
+  // price === null means supply at this point is beyond rules.maxSupply
   return points.map(supply => ({
     supply,
     price: calculatePrice(rules, supply)
@@ -119,12 +145,17 @@ export function calculateBreakeven(
   servingParticipation: number = DEFAULT_SERVING_PARTICIPATION
 ): { buyersNeeded: number; supplyAtBreakeven: number } {
   const pricePaid = calculatePrice(pricingRules, buyerPosition);
+  if (pricePaid === null) {
+    return { buyersNeeded: -1, supplyAtBreakeven: -1 };
+  }
+
   let accumulated = 0;
   let buyers = 0;
 
-  // Simulate future buyers until we break even
+  // Simulate future buyers until we break even (or supply cap hits).
   for (let k = buyerPosition + 1; k <= buyerPosition + 100000; k++) {
     const txPrice = calculatePrice(pricingRules, k);
+    if (txPrice === null) break;          // supply cap reached
     const issuerShare = calculateIssuerShare(revenueRules, k);
     const nodePool = txPrice * (1 - issuerShare);
     const activeServers = Math.max(1, Math.round(servingParticipation * k));
@@ -136,7 +167,7 @@ export function calculateBreakeven(
     }
   }
 
-  // Never breaks even within 100k buyers
+  // Never breaks even within 100k buyers (or supply cap was hit before breakeven).
   return { buyersNeeded: -1, supplyAtBreakeven: -1 };
 }
 
@@ -155,6 +186,7 @@ export function calculateTotalRevenue(
 
   for (let n = fromSupply; n <= toSupply; n++) {
     const price = calculatePrice(pricingRules, n);
+    if (price === null) break;            // supply cap reached
     const issuerShare = calculateIssuerShare(revenueRules, n);
     gross += price;
     issuer += price * issuerShare;

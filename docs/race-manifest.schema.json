@@ -1,0 +1,336 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://path402.com/schemas/race-manifest.v1.json",
+  "title": "Path402 Race Manifest",
+  "description": "Signed manifest for a competitive escrow auction (Race) on Path402. See MARKET_RACE_SPEC.md.",
+  "type": "object",
+  "required": [
+    "version",
+    "jobId",
+    "buyer",
+    "request",
+    "spec",
+    "acceptance",
+    "escrow",
+    "participation",
+    "timing",
+    "settlement",
+    "buyerSignature"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "const": "race/v1"
+    },
+    "jobId": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "sha256(canonical(manifest sans buyerSignature)) — content-addressed identity"
+    },
+    "buyer": {
+      "type": "object",
+      "required": ["address", "pubkey", "nonce"],
+      "additionalProperties": false,
+      "properties": {
+        "address": { "type": "string" },
+        "pubkey": { "type": "string", "pattern": "^[0-9a-f]{66}$" },
+        "nonce": { "type": "string", "pattern": "^[0-9a-f]{32}$" }
+      }
+    },
+    "request": {
+      "type": "object",
+      "required": ["kind", "prompt"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "examples": ["video", "image", "audio", "text", "code"]
+        },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 16384 },
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "uri"],
+            "additionalProperties": false,
+            "properties": {
+              "type": { "type": "string", "enum": ["image", "audio", "text", "embedding"] },
+              "uri": { "type": "string", "format": "uri" },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "embedding": {
+                "type": "object",
+                "required": ["model", "vector"],
+                "additionalProperties": false,
+                "properties": {
+                  "model": { "type": "string" },
+                  "vector": { "type": "string", "contentEncoding": "base64" }
+                }
+              }
+            }
+          }
+        },
+        "payload": { "type": "object", "additionalProperties": true }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": ["format", "attestations"],
+      "additionalProperties": false,
+      "properties": {
+        "format": {
+          "type": "object",
+          "required": ["mime", "maxBytes"],
+          "additionalProperties": false,
+          "properties": {
+            "mime": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "maxBytes": { "type": "integer", "minimum": 1 },
+            "duration": {
+              "type": "object",
+              "required": ["minSec", "maxSec"],
+              "properties": {
+                "minSec": { "type": "number", "minimum": 0 },
+                "maxSec": { "type": "number", "minimum": 0 }
+              }
+            },
+            "width": {
+              "type": "object",
+              "required": ["min"],
+              "properties": {
+                "min": { "type": "integer", "minimum": 1 },
+                "max": { "type": "integer", "minimum": 1 }
+              }
+            },
+            "height": {
+              "type": "object",
+              "required": ["min"],
+              "properties": {
+                "min": { "type": "integer", "minimum": 1 },
+                "max": { "type": "integer", "minimum": 1 }
+              }
+            },
+            "fps": {
+              "type": "object",
+              "required": ["min"],
+              "properties": {
+                "min": { "type": "number", "minimum": 1 },
+                "max": { "type": "number" }
+              }
+            },
+            "videoCodec": { "type": "array", "items": { "type": "string" } },
+            "audioCodec": { "type": "array", "items": { "type": "string" } },
+            "bitrateKbps": {
+              "type": "object",
+              "properties": {
+                "min": { "type": "integer", "minimum": 1 },
+                "max": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        },
+        "quality": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "similarity": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["referenceIdx", "model", "threshold"],
+                "additionalProperties": false,
+                "properties": {
+                  "referenceIdx": { "type": "integer", "minimum": 0 },
+                  "model": { "type": "string" },
+                  "threshold": { "type": "number", "minimum": -1, "maximum": 1 },
+                  "weight": { "type": "number", "minimum": 0 }
+                }
+              }
+            },
+            "classifiers": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "version", "modelUri", "operator", "threshold", "gate"],
+                "additionalProperties": false,
+                "properties": {
+                  "name": { "type": "string" },
+                  "version": { "type": "string" },
+                  "modelUri": { "type": "string", "format": "uri" },
+                  "modelSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                  "operator": { "type": "string", "enum": ["lt", "gt", "eq"] },
+                  "threshold": { "type": "number" },
+                  "gate": { "type": "string", "enum": ["hard", "soft"] }
+                }
+              }
+            },
+            "provenanceWatermark": {
+              "type": "object",
+              "required": ["scheme", "required"],
+              "additionalProperties": false,
+              "properties": {
+                "scheme": { "type": "string", "enum": ["stegastamp", "trustmark", "c2pa", "none"] },
+                "required": { "type": "boolean" }
+              }
+            }
+          }
+        },
+        "attestations": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "modelClass": { "type": "array", "items": { "type": "string" } },
+            "teeRequired": { "type": "boolean" },
+            "noPostHocEditing": { "type": "boolean" },
+            "humanInTheLoop": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "required": ["mode"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "type": "string", "enum": ["auto", "review"] },
+        "review": {
+          "type": "object",
+          "required": ["reviewWindowSec", "maxCandidates", "ordering"],
+          "additionalProperties": false,
+          "properties": {
+            "reviewWindowSec": { "type": "integer", "minimum": 1 },
+            "maxCandidates": { "type": "integer", "minimum": 1 },
+            "ordering": { "type": "string", "enum": ["concurrent", "sequential"] },
+            "cancelOnAccept": { "type": "boolean" }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "review" } } },
+          "then": { "required": ["review"] }
+        }
+      ]
+    },
+    "escrow": {
+      "type": "object",
+      "required": ["asset", "amount", "locktx", "facilitator"],
+      "additionalProperties": false,
+      "properties": {
+        "asset": { "type": "string" },
+        "amount": { "type": "string", "pattern": "^[0-9]+$" },
+        "locktx": { "type": "string" },
+        "facilitator": {
+          "type": "object",
+          "required": ["pubkey", "url"],
+          "additionalProperties": false,
+          "properties": {
+            "pubkey": { "type": "string", "pattern": "^[0-9a-f]{66}$" },
+            "url": { "type": "string", "format": "uri" }
+          }
+        }
+      }
+    },
+    "participation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "collateral": {
+          "type": "object",
+          "required": ["asset", "amount"],
+          "additionalProperties": false,
+          "properties": {
+            "asset": { "type": "string" },
+            "amount": { "type": "string", "pattern": "^[0-9]+$" }
+          }
+        },
+        "minReputation": { "type": "number" },
+        "maxRacers": { "type": "integer", "minimum": 1 },
+        "allowlist": { "type": "array", "items": { "type": "string" } },
+        "blocklist": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "timing": {
+      "type": "object",
+      "required": ["intentOpensAt", "deliveryDeadline", "revealWindowSec"],
+      "additionalProperties": false,
+      "properties": {
+        "intentOpensAt": { "type": "string", "format": "date-time" },
+        "deliveryDeadline": { "type": "string", "format": "date-time" },
+        "revealWindowSec": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "settlement": {
+      "type": "object",
+      "required": ["winnerBps", "facilitatorBps"],
+      "additionalProperties": false,
+      "properties": {
+        "winnerBps": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "facilitatorBps": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "runnerUpBps": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "delivererRebateBps": { "type": "integer", "minimum": 0, "maximum": 10000 },
+        "reviewPremiumBps": { "type": "integer", "minimum": 0, "maximum": 10000 }
+      }
+    },
+    "buyerSignature": {
+      "type": "string",
+      "description": "BRC-77 signature over canonical(manifest sans this field)"
+    }
+  },
+  "definitions": {
+    "IntentEnvelope": {
+      "type": "object",
+      "required": ["jobId", "producer", "ts", "sig"],
+      "additionalProperties": false,
+      "properties": {
+        "jobId": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "producer": {
+          "type": "object",
+          "required": ["pubkey", "address"],
+          "properties": {
+            "pubkey": { "type": "string", "pattern": "^[0-9a-f]{66}$" },
+            "address": { "type": "string" }
+          }
+        },
+        "collateralLocktx": { "type": "string" },
+        "ts": { "type": "string", "format": "date-time" },
+        "sig": { "type": "string" }
+      }
+    },
+    "CommitEnvelope": {
+      "type": "object",
+      "required": ["jobId", "producer", "outputHash", "outputBytes", "ts", "chainTs", "sig"],
+      "additionalProperties": false,
+      "properties": {
+        "jobId": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "producer": {
+          "type": "object",
+          "required": ["pubkey"],
+          "properties": { "pubkey": { "type": "string", "pattern": "^[0-9a-f]{66}$" } }
+        },
+        "outputHash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "outputBytes": { "type": "integer", "minimum": 1 },
+        "ts": { "type": "string", "format": "date-time" },
+        "chainTs": { "type": "string", "format": "date-time" },
+        "sig": { "type": "string" }
+      }
+    },
+    "RevealEnvelope": {
+      "type": "object",
+      "required": ["jobId", "producer", "outputUri", "outputSha256", "revealNonce", "sig"],
+      "additionalProperties": false,
+      "properties": {
+        "jobId": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "producer": {
+          "type": "object",
+          "required": ["pubkey"],
+          "properties": { "pubkey": { "type": "string", "pattern": "^[0-9a-f]{66}$" } }
+        },
+        "outputUri": { "type": "string", "format": "uri" },
+        "outputSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "revealNonce": { "type": "string" },
+        "attestations": { "type": "object", "additionalProperties": true },
+        "sig": { "type": "string" }
+      }
+    }
+  }
+}

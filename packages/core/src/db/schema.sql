@@ -584,3 +584,59 @@ LEFT JOIN ai_decisions ad ON t.token_id = ad.token_id
 WHERE t.verification_status = 'verified'
   AND t.current_supply < 100
 ORDER BY ad.ai_score DESC NULLS LAST;
+
+-- ══════════════════════════════════════════════════════════════════
+-- ORDER BOOK - Asks, bids, and trades for MARKET-mode tokens
+-- Issuer-sovereign: Path402 records what participants post; matches
+-- when prices cross. No imposed pricing; standard-agnostic settlement.
+-- ══════════════════════════════════════════════════════════════════
+
+CREATE TABLE IF NOT EXISTS orderbook_asks (
+  id                       TEXT PRIMARY KEY,
+  dollar_address           TEXT NOT NULL,
+  issuer_address           TEXT NOT NULL,
+  quantity                 INTEGER NOT NULL,
+  price_per_token_sats     INTEGER NOT NULL,
+  posted_at                INTEGER NOT NULL DEFAULT (unixepoch()),
+  expires_at               INTEGER,
+  signature                TEXT NOT NULL,
+  status                   TEXT NOT NULL DEFAULT 'open',
+  filled_quantity          INTEGER NOT NULL DEFAULT 0,
+  token_standard           TEXT NOT NULL DEFAULT 'bsv21'
+);
+CREATE INDEX IF NOT EXISTS idx_asks_addr_status_price ON orderbook_asks(dollar_address, status, price_per_token_sats);
+CREATE INDEX IF NOT EXISTS idx_asks_issuer ON orderbook_asks(issuer_address);
+
+CREATE TABLE IF NOT EXISTS orderbook_bids (
+  id                       TEXT PRIMARY KEY,
+  dollar_address           TEXT NOT NULL,
+  bidder_address           TEXT NOT NULL,
+  quantity                 INTEGER NOT NULL,
+  price_per_token_sats     INTEGER NOT NULL,
+  posted_at                INTEGER NOT NULL DEFAULT (unixepoch()),
+  expires_at               INTEGER,
+  signature                TEXT NOT NULL,
+  status                   TEXT NOT NULL DEFAULT 'open',
+  filled_quantity          INTEGER NOT NULL DEFAULT 0,
+  token_standard           TEXT NOT NULL DEFAULT 'bsv21'
+);
+CREATE INDEX IF NOT EXISTS idx_bids_addr_status_price ON orderbook_bids(dollar_address, status, price_per_token_sats);
+CREATE INDEX IF NOT EXISTS idx_bids_bidder ON orderbook_bids(bidder_address);
+
+CREATE TABLE IF NOT EXISTS orderbook_trades (
+  id                       TEXT PRIMARY KEY,
+  dollar_address           TEXT NOT NULL,
+  ask_id                   TEXT,
+  bid_id                   TEXT,
+  quantity                 INTEGER NOT NULL,
+  price_per_token_sats     INTEGER NOT NULL,
+  buyer_address            TEXT NOT NULL,
+  seller_address           TEXT NOT NULL,
+  executed_at              INTEGER NOT NULL DEFAULT (unixepoch()),
+  settlement_tx            TEXT,
+  status                   TEXT NOT NULL DEFAULT 'pending',
+  token_standard           TEXT NOT NULL DEFAULT 'bsv21',
+  settlement_error         TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_trades_addr_time ON orderbook_trades(dollar_address, executed_at);
+CREATE INDEX IF NOT EXISTS idx_trades_status ON orderbook_trades(status);

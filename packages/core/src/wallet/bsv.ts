@@ -22,4 +22,8 @@ export class BSVWallet implements ChainWallet {
   waitForConfirmation(_txid: string, _c?: number): Promise<Transaction> { throw new Error(MOVED); }
   signMessage(_msg: string): Promise<string> { throw new Error(MOVED); }
   verifyMessage(_msg: string, _sig: string, _addr: string): Promise<boolean> { throw new Error(MOVED); }
+
+  // Stubs for methods called by app/api/mint/route.ts; impl in Claw-Miner-App.
+  getPublicKeyString(...args: any[]): any { throw new Error(MOVED); }
+  inscribeContent(...args: any[]): any { throw new Error(MOVED); }
 }

@@ -12,6 +12,14 @@ export class MultiChainWalletManager implements WalletManager {
   getConnectedWallets(): ChainWallet[] { throw new Error(MOVED); }
   getTotalBalanceUsd(): Promise<number> { throw new Error(MOVED); }
   findCheapestChain(_amount: bigint): Promise<{ chain: ChainId; fee: FeeEstimate; savings: number }> { throw new Error(MOVED); }
+
+  // Stubs for methods called by index.ts; real implementations in Claw-Miner-App.
+  // Permissive `any` returns to satisfy chained call sites in the public surface.
+  payForContent(...args: any[]): any { throw new Error(MOVED); }
+  useMetanet(...args: any[]): any { throw new Error(MOVED); }
+  connectAll(...args: any[]): any { throw new Error(MOVED); }
+  getAddresses(...args: any[]): any { throw new Error(MOVED); }
+  getBSV(...args: any[]): any { throw new Error(MOVED); }
 }
 
 export function getWalletManager(): MultiChainWalletManager {

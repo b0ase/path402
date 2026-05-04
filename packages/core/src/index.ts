@@ -113,6 +113,38 @@ export type {
   DividendClaim
 } from "./token/mint.js";
 
+// Marketplace types — issuer-declared pricing, ticket access, royalty rules.
+// Path402 records what the issuer declared; it does not impose models.
+export { PricingModel, RevenueModel, PaymentRail, TokenStandard } from "./types.js";
+export type {
+  PricingRules,
+  RevenueRules,
+  TicketRules,
+  RoyaltyRules,
+  Ticket,
+  RoyaltyAccrual,
+  RoyaltyDistribution,
+  Dollar402TicketResponse,
+  Ask,
+  Bid,
+  OrderBook,
+  Trade
+} from "./types.js";
+
+// Order book exports — issuer-sovereign marketplace primitive
+export {
+  postAsk,
+  postBid,
+  cancelAsk,
+  cancelBid,
+  getOrderBook,
+  getTrades,
+  getPendingTrades,
+  markTradeSettled,
+  markTradeFailed,
+} from "./services/orderbook.js";
+export type { PostAskInput, PostBidInput, MatchResult } from "./services/orderbook.js";
+
 // Mining exports
 export { ProofOfIndexingService } from "./services/mining.js";
 export type { MintBroadcaster, MintBroadcasterResult } from "./mining/broadcaster.js";
