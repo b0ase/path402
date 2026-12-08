@@ -6,6 +6,13 @@ total_tokens: 640000
 
 # path402 Monorepo — Codebase Map
 
+> **Research archive — retired 8 December 2026.** Kept as a record of the research. Nothing here is offered. Amendments:
+>
+> 1. Amendment 1, 8 Dec 2026: PATH402 is retired. This document is kept as a record of the research. Nothing in it is offered or sold.
+> 2. Amendment 2, 8 Dec 2026: Staking, dividends, revenue sharing and serving rewards are retired. No shares, equity, ownership, returns or investment of any kind are offered. Lines that said otherwise are struck through and marked [A2].
+> 3. Amendment 3, 8 Dec 2026: Path tokens and domain tokens are retired. Lines that offered them are struck through and marked [A3].
+> 4. Amendment 4, 8 Dec 2026: $402 is a mined PoW20 BSV-21 token. It carries no rights. Lines that promoted it, including anything about its price, value, scarcity, distribution or prospects, are struck through and marked [A4].
+
 **Version**: 4.0.0-alpha.2
 **Build System**: Turbo + pnpm workspaces
 **Languages**: TypeScript (ESM) + Go 1.21
@@ -690,7 +697,7 @@ All tools are Zod-validated, async, and available to Claude agents.
 | `wallet` | command, ...args | Wallet state | HD wallet operations |
 | `price_schedule` | domain, path | Price curve | View bonding curve |
 | `set_budget` | token, max_spend | Budget record | Limit autonomous spending |
-| `economics` | domain, path | Revenue, holders, yield | Analyze path economics |
+| `economics` | domain, path | ~~Revenue, holders, yield~~ <sup>[A2]</sup> | Analyze path economics |
 | `batch_discover` | domains: […] | Bulk results | Batch discovery |
 | `servable` | content, options | Validation result | Pre-check before serving |
 | `token_stats` | — | Global stats | Circulating, market cap |
@@ -758,11 +765,11 @@ const result = await mcp.invoke('acquire', {
 - Exit: Sell when price delta closes
 - Risk: Low (statistical edge)
 
-### Yield Strategy (25% allocation)
-- Targets high-dividend paths (>10% APY)
-- Holds for 30-day dividend collection
-- Reinvests dividends (compounding)
-- Risk: Medium (concentration)
+### ~~Yield Strategy (25% allocation)~~ <sup>[A2]</sup>
+- ~~Targets high-dividend paths (>10% APY)~~ <sup>[A2]</sup>
+- ~~Holds for 30-day dividend collection~~ <sup>[A2]</sup>
+- ~~Reinvests dividends (compounding)~~ <sup>[A2]</sup>
+- ~~Risk: Medium (concentration)~~ <sup>[A2]</sup>
 
 **Execution**:
 - `strategist.ts` evaluates all known paths every 60s
@@ -798,8 +805,8 @@ ELSE
 **Agent Chaining** (`x402.ts`):
 1. **Discover**: "What are trending paths?"
 2. **Evaluate**: "Which are profitable?"
-3. **Acquire**: "Buy tokens for paths with > 10% ROI"
-4. **Report**: "Summarize holdings and yields"
+3. ~~**Acquire**: "Buy tokens for paths with > 10% ROI"~~ <sup>[A2]</sup>
+4. ~~**Report**: "Summarize holdings and yields"~~ <sup>[A2]</sup>
 
 ---
 

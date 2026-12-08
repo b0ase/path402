@@ -1,8 +1,15 @@
 # Token Minting Implementation
 
+> **Research archive — retired 8 December 2026.** Kept as a record of the research. Nothing here is offered. Amendments:
+>
+> 1. Amendment 1, 8 Dec 2026: PATH402 is retired. This document is kept as a record of the research. Nothing in it is offered or sold.
+> 2. Amendment 2, 8 Dec 2026: Staking, dividends, revenue sharing and serving rewards are retired. No shares, equity, ownership, returns or investment of any kind are offered. Lines that said otherwise are struck through and marked [A2].
+> 3. Amendment 3, 8 Dec 2026: Path tokens and domain tokens are retired. Lines that offered them are struck through and marked [A3].
+> 4. Amendment 4, 8 Dec 2026: $402 is a mined PoW20 BSV-21 token. It carries no rights. Lines that promoted it, including anything about its price, value, scarcity, distribution or prospects, are struck through and marked [A4].
+
 ## Overview
 
-This implementation provides a complete BSV-21 token minting system for the $402 protocol, including spec documentation, UI, and API scaffolding.
+~~This implementation provides a complete BSV-21 token minting system for the $402 protocol, including spec documentation, UI, and API scaffolding.~~ <sup>[A3]</sup>
 
 ## 1. Protocol Specification Update
 
@@ -11,6 +18,8 @@ This implementation provides a complete BSV-21 token minting system for the $402
 Added comprehensive BSV-21 mint specification with path402 extensions:
 
 ### Key Fields
+
+~~(Retired.)~~ <sup>[A2]</sup> The `dividendRate` field in the code block below (a share of all sales paid to stakers) is kept as a record and is struck.
 
 ```json
 {
@@ -33,7 +42,9 @@ Added comprehensive BSV-21 mint specification with path402 extensions:
 
 ### Payment Routing
 
-All token sales are routed through the canonical `paymentAddress`:
+~~All token sales are routed through the canonical `paymentAddress`:~~ <sup>[A3]</sup>
+
+~~(Retired.)~~ <sup>[A2]</sup> The sale and dividend split in the code block below is kept as a record and is struck in full.
 
 ```
 Sale for 200 sats, dividendRate = 5%
@@ -60,7 +71,7 @@ Sale for 200 sats, dividendRate = 5%
 - Token Symbol (e.g., ALICE)
 - Total Supply (immutable)
 - Payment Handle (Paymail/HandCash/BSV address)
-- Dividend Rate (0-20%, slider)
+- ~~Dividend Rate (0-20%, slider)~~ <sup>[A2]</sup>
 
 #### Optional
 - Domain Binding (with TXT record instructions)
@@ -86,6 +97,8 @@ POST /api/mint
 ```
 
 ### Request Body
+
+~~(Retired.)~~ <sup>[A2]</sup> The `dividendRate` field in the request below is kept as a record and is struck.
 
 ```json
 {
@@ -154,7 +167,7 @@ The API includes scaffolding for:
 4. **Implement Local Indexing**:
    - Add tokens table to pathd.db
    - Query tokens by owner
-   - Track staking status
+   - ~~Track staking status~~ <sup>[A2]</sup>
 
 ### Future Enhancements
 
@@ -163,20 +176,20 @@ The API includes scaffolding for:
    - Search by symbol/domain
    - Trending tokens
 
-2. **Staking Interface**:
-   - Stake/unstake tokens
-   - View dividend earnings
-   - KYC integration for verified staking
+2. ~~**Staking Interface**:~~ <sup>[A2]</sup>
+   - ~~Stake/unstake tokens~~ <sup>[A2]</sup>
+   - ~~View dividend earnings~~ <sup>[A2]</sup>
+   - ~~KYC integration for verified staking~~ <sup>[A2]</sup>
 
-3. **Market Making**:
-   - List tokens for sale
-   - Buy tokens from others
-   - Order book UI
+3. ~~**Market Making**:~~ <sup>[A3]</sup>
+   - ~~List tokens for sale~~ <sup>[A3]</sup>
+   - ~~Buy tokens from others~~ <sup>[A3]</sup>
+   - ~~Order book UI~~ <sup>[A3]</sup>
 
 4. **Analytics**:
-   - Token price history
+   - ~~Token price history~~ <sup>[A3]</sup>
    - Trading volume
-   - Staker distribution
+   - ~~Staker distribution~~ <sup>[A2]</sup>
 
 ## Testing
 
@@ -196,7 +209,7 @@ The API includes scaffolding for:
   - BSV address: `1AliceXYZ...`
   - Paymail: `alice@handcash.io`
   - HandCash: `$alice`
-- Dividend rate slider (0-20%)
+- ~~Dividend rate slider (0-20%)~~ <sup>[A2]</sup>
 - Domain format validation
 - Access rate bounds (1-100)
 
@@ -213,10 +226,10 @@ BSV-21 (formerly BSV-20 V2) provides:
 ### Payment Routing
 
 The `paymentAddress` field is critical:
-- ALL sales route through this address
-- Protocol enforces dividend split
-- Prevents bypassing the system
-- Enables trustless market making
+- ~~ALL sales route through this address~~ <sup>[A3]</sup>
+- ~~Protocol enforces dividend split~~ <sup>[A2]</sup>
+- ~~Prevents bypassing the system~~ <sup>[A2]</sup>
+- ~~Enables trustless market making~~ <sup>[A3]</sup>
 
 ### DNS Binding
 

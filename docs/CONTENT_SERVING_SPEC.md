@@ -1,5 +1,12 @@
 # 402 Network: Content Serving Implementation Spec
 
+> **Research archive — retired 8 December 2026.** Kept as a record of the research. Nothing here is offered. Amendments:
+>
+> 1. Amendment 1, 8 Dec 2026: PATH402 is retired. This document is kept as a record of the research. Nothing in it is offered or sold.
+> 2. Amendment 2, 8 Dec 2026: Staking, dividends, revenue sharing and serving rewards are retired. No shares, equity, ownership, returns or investment of any kind are offered. Lines that said otherwise are struck through and marked [A2].
+> 3. Amendment 3, 8 Dec 2026: Path tokens and domain tokens are retired. Lines that offered them are struck through and marked [A3].
+> 4. Amendment 4, 8 Dec 2026: $402 is a mined PoW20 BSV-21 token. It carries no rights. Lines that promoted it, including anything about its price, value, scarcity, distribution or prospects, are struck through and marked [A4].
+
 > **Status**: Implementation-ready
 > **Date**: 2026-03-24
 > **For**: Bailey-Claw session / ClawMiner Go daemon team
@@ -9,7 +16,7 @@
 
 ## Context
 
-The ClawMiner daemon can mine $402 tokens, store content, and gossip with peers. But it can't yet **serve paid content** — the thing that makes the 402 Network a "BitTorrent that pays you." This spec covers the 5 gaps between what exists and a working paid content delivery network.
+The ClawMiner daemon can mine $402 tokens, store content, and gossip with peers. But it can't yet **serve paid content** — ~~the thing that makes the 402 Network a "BitTorrent that pays you."~~ <sup>[A2]</sup> This spec covers the 5 gaps between what exists and a working paid content delivery network.
 
 **What exists and works:**
 - `content.Store` — hash-addressed filesystem with `Put()`, `Get()`, `GetStream()`, `LogServe()`
@@ -25,7 +32,7 @@ The ClawMiner daemon can mine $402 tokens, store content, and gossip with peers.
 2. Proof of Serve
 3. Content mesh (peer-to-peer transfers)
 4. Discovery (find who has what)
-5. Revenue splitting (creator vs node operator)
+5. ~~Revenue splitting (creator vs node operator)~~ <sup>[A2]</sup>
 
 ---
 
@@ -413,7 +420,9 @@ Returns: list of peers that have the content, sorted by latency/reputation
 
 ---
 
-## Gap 5: Revenue Splitting (Creator vs Node Operator)
+## ~~Gap 5: Revenue Splitting (Creator vs Node Operator)~~ <sup>[A2]</sup>
+
+~~(Section retired.)~~ <sup>[A2]</sup> Serving revenue is retired. Gap 5 below is kept as a record and is struck in full.
 
 ### Problem
 When a client pays 5 sats to download content, who gets what? The content creator (who published it) and the node operator (who served it) both need to be paid. Currently all revenue is logged but not split.
@@ -577,7 +586,7 @@ The node operator doesn't need to know about $DIVVY. It just pays the creator ad
 - Peer verification
 - Test: serve content, verify proof appears in next mined block's work commitment
 
-**Week 3: Gap 5 — Revenue Split**
+~~**Week 3: Gap 5 — Revenue Split**~~ <sup>[A2]</sup>
 - `revenue.go` — accumulate and settle
 - Creator/operator split config
 - Settlement transactions (BSV)
@@ -605,7 +614,7 @@ Each gap has a clear integration test:
 
 1. **Paid Serving**: `curl /api/content/{hash}` → 402. Add payment header → 200 + content bytes.
 2. **Proof of Serve**: After paid serve, check `/api/blocks/latest` — work commitment includes serve proof hash.
-3. **Revenue Split**: After N serves, check `/api/revenue/summary` — operator and creator shares correct. Check BSV explorer for settlement tx.
+3. ~~**Revenue Split**: After N serves, check `/api/revenue/summary` — operator and creator shares correct. Check BSV explorer for settlement tx.~~ <sup>[A2]</sup>
 4. **Content Mesh**: Start 3 nodes. Upload to Node A. Pin on Node B. Download from Node B via Node C's request.
 5. **Discovery**: Start 2 nodes with different content. Query `GET /api/content/providers/{hash}` — correct node returned.
 
@@ -615,4 +624,4 @@ Each gap has a clear integration test:
 
 The ClawMiner daemon is 80% of the way there. The content store, gossip network, mining loop, and wallet all work. The 5 gaps are plumbing — connecting content to payments to proofs to the mesh. No new protocols, no new cryptography. Just wiring existing subsystems together with a payment gate, cryptographic receipts, and a settlement loop.
 
-The end result: a ClawMiner that serves content, proves it served content, gets paid for serving content, and splits revenue with creators. That's the 402 Network.
+The end result: a ClawMiner that serves content, proves it served content, ~~gets paid for serving content, and splits revenue with creators~~ <sup>[A2]</sup>. That's the 402 Network.

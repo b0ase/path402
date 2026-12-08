@@ -1,5 +1,12 @@
 # $402 Proof-of-Indexing: Hash-to-Mint Specification
 
+> **Research archive — retired 8 December 2026.** Kept as a record of the research. Nothing here is offered. Amendments:
+>
+> 1. Amendment 1, 8 Dec 2026: PATH402 is retired. This document is kept as a record of the research. Nothing in it is offered or sold.
+> 2. Amendment 2, 8 Dec 2026: Staking, dividends, revenue sharing and serving rewards are retired. No shares, equity, ownership, returns or investment of any kind are offered. Lines that said otherwise are struck through and marked [A2].
+> 3. Amendment 3, 8 Dec 2026: Path tokens and domain tokens are retired. Lines that offered them are struck through and marked [A3].
+> 4. Amendment 4, 8 Dec 2026: $402 is a mined PoW20 BSV-21 token. It carries no rights. Lines that promoted it, including anything about its price, value, scarcity, distribution or prospects, are struck through and marked [A4].
+
 > **Version**: 4.0.0
 > **Status**: Design Specification
 > **Date**: February 2026
@@ -69,7 +76,7 @@ This design eliminates dependency on centralized indexers (GorillaPool, WhatsOnC
 |-----------|-------|-------|
 | **Protocol** | BSV-21 (deploy+mint) | On-chain smart contract, not inscription |
 | **Symbol** | `402` | |
-| **Max Supply** | 21,000,000 | Bitcoin-inspired cap |
+| **Max Supply** | 21,000,000 | ~~Bitcoin-inspired cap~~ <sup>[A4]</sup> |
 | **Decimals** | 0 | Whole tokens only |
 | **Mint Limit** | 1,000 per solution | Per successful PoW |
 | **Initial Difficulty** | 5 leading zero hex chars | ~1 in 1,048,576 chance per hash |
@@ -512,7 +519,7 @@ Dishonest mining is economically irrational:
 | Valid PoW + empty work | $402 minted | Peers deprioritize, reduced reputation |
 | Invalid PoW | Transaction rejected | N/A |
 
-A miner who submits fake work commitments can technically mint $402, but they'll be excluded from the content marketplace — which is where the real profit is. The $402 tokens they mine become harder to sell because peers won't trade with them.
+A miner who submits fake work commitments can technically mint $402, but they'll be excluded from the content marketplace — ~~which is where the real profit is.~~ <sup>[A4]</sup> The $402 tokens they mine become harder to sell because peers won't trade with them.
 
 ---
 
@@ -526,7 +533,7 @@ A miner who submits fake work commitments can technically mint $402, but they'll
 | $KWEGWONG | BSV-21 (standard) | kwegwong.com | Content access | Issuer's responsibility |
 | $FNEWS | BSV-21 (standard) | fnews.online | Content access | Issuer's responsibility |
 
-$402 never touches the content economy directly. It is earned by mining and sold for BSV. Content tokens are bought with BSV and used as tickets to access content.
+$402 never touches the content economy directly. ~~It is earned by mining and sold for BSV.~~ <sup>[A4]</sup> Content tokens are bought with BSV and used as tickets to access content.
 
 ### 7.2 Ticket Model
 
@@ -559,14 +566,14 @@ This indexing work generates `WorkItem`s that feed the mining mempool (Section 5
 
 ## 8. Node Economics
 
-### 8.1 Revenue Streams
+### ~~8.1 Revenue Streams~~ <sup>[A2]</sup>
 
 | Stream | Currency | Mechanism |
 |--------|----------|-----------|
-| Mining | $402 → sell for BSV | PoW hash solutions via HTM contract |
-| Content trading | BSV | Buy undervalued content tokens, resell at profit |
-| Content serving | BSV (via ticket resale) | Serve content, collect stamped tickets, resell |
-| Market making | BSV | Arbitrage across 1sat.market and local marketplace |
+| Mining | ~~$402 → sell for BSV~~ <sup>[A4]</sup> | PoW hash solutions via HTM contract |
+| Content trading | BSV | ~~Buy undervalued content tokens, resell at profit~~ <sup>[A2]</sup> |
+| Content serving | BSV (via ticket resale) | ~~Serve content, collect stamped tickets, resell~~ <sup>[A2]</sup> |
+| Market making | BSV | ~~Arbitrage across 1sat.market and local marketplace~~ <sup>[A2]</sup> |
 
 ### 8.2 Cost Structure
 
@@ -577,7 +584,9 @@ This indexing work generates `WorkItem`s that feed the mining mempool (Section 5
 | Bandwidth | Variable | Content serving is the main cost |
 | Electricity (PoW) | Negligible | CPU mining, not GPU/ASIC |
 
-### 8.3 Break-Even Analysis
+### ~~8.3 Break-Even Analysis~~ <sup>[A4]</sup>
+
+~~(Retired.)~~ <sup>[A4]</sup> The break-even and profitability figures in the block below are kept as a record and are struck in full.
 
 ```
 Monthly cost: ~$10 (VPS)

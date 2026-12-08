@@ -1,6 +1,13 @@
 # path402
 
-**Turn AI agents into autonomous economic actors. Run a $402 network node.**
+> **Research archive — retired 8 December 2026.** Kept as a record of the research. Nothing here is offered. Amendments:
+>
+> 1. Amendment 1, 8 Dec 2026: PATH402 is retired. This repository is kept as a record of the research. Nothing in it is offered or sold. The code stays open source.
+> 2. Amendment 2, 8 Dec 2026: Staking, dividends, revenue sharing and serving rewards are retired. No shares, equity, ownership, returns or investment of any kind are offered. Lines that said otherwise are struck through and marked [A2].
+> 3. Amendment 3, 8 Dec 2026: Path tokens and domain tokens are retired. Lines that offered them are struck through and marked [A3].
+> 4. Amendment 4, 8 Dec 2026: $402 is a mined PoW20 BSV-21 token. It carries no rights. Lines that promoted it, including anything about its price, value, scarcity, distribution or prospects, are struck through and marked [A4].
+
+~~**Turn AI agents into autonomous economic actors.**~~ <sup>[A2]</sup> **Run a $402 network node.**
 
 This package includes:
 
@@ -85,6 +92,8 @@ Add to your `claude_desktop_config.json`:
 
 ### First Conversation
 
+~~This example shows ROI projections and token purchases.~~ <sup>[A2]</sup> The example below is kept as a record only; the amendment applies to all of it.
+
 ```
 You: "Discover what's available at $example.com"
 
@@ -117,7 +126,7 @@ Claude: [Uses path402_acquire]
 
 ### What is $402?
 
-$402 turns URL paths into tokenized markets. Any path prefixed with `$` becomes an economic object:
+~~$402 turns URL paths into tokenized markets. Any path prefixed with `$` becomes an economic object:~~ <sup>[A3]</sup>
 
 ```
 $example.com              → Site-level token
@@ -127,14 +136,14 @@ $example.com/$api/$premium → Premium tier token
 
 Each token has:
 
-- **Price curve** (ascending bonding curve by default)
+- ~~**Price curve** (ascending bonding curve by default)~~ <sup>[A3]</sup>
 - **Supply counter** (increases with each acquisition)
 - **Holder registry** (who owns what)
-- **Revenue distribution** (issuer/facilitator split)
+- ~~**Revenue distribution** (issuer/facilitator split)~~ <sup>[A2]</sup>
 
-### Ascending Bonding Curve
+### ~~Ascending Bonding Curve~~ <sup>[A3]</sup>
 
-Price is determined by remaining treasury, not speculation:
+~~Price is determined by remaining treasury, not speculation:~~ <sup>[A4]</sup> The formula and table below are kept as a record only; the amendment applies to all of them.
 
 ```
 price = base_price / √(treasury_remaining + 1)
@@ -142,24 +151,24 @@ price = base_price / √(treasury_remaining + 1)
 
 | Treasury | Price | % Sold |
 |----------|-------|--------|
-| 500M | 10 sats | 0% |
-| 100M | 22 sats | 80% |
-| 10M | 71 sats | 98% |
-| 1M | 224 sats | 99.8% |
-| 1K | 7,072 sats | 99.9998% |
+| ~~500M~~ | ~~10 sats~~ | ~~0%~~ |
+| ~~100M~~ | ~~22 sats~~ | ~~80%~~ |
+| ~~10M~~ | ~~71 sats~~ | ~~98%~~ |
+| ~~1M~~ | ~~224 sats~~ | ~~99.8%~~ |
+| ~~1K~~ | ~~7,072 sats~~ | ~~99.9998%~~ |
 
-**Key insight**: Early buyers always get better prices. This creates natural incentives for discovery and early adoption.
+~~**Key insight**: Early buyers always get better prices. This creates natural incentives for discovery and early adoption.~~ <sup>[A4]</sup>
 
-### Self-Funding Agents
+### ~~Self-Funding Agents~~ <sup>[A2]</sup>
 
-Agents can become economically self-sustaining:
+~~Agents can become economically self-sustaining:~~ <sup>[A2]</sup>
 
-1. Acquire tokens at current price
+1. ~~Acquire tokens at current price~~ <sup>[A3]</sup>
 2. Serve content to other agents/users
-3. Earn revenue from serving
-4. Reinvest profits into more tokens
+3. ~~Earn revenue from serving~~ <sup>[A2]</sup>
+4. ~~Reinvest profits into more tokens~~ <sup>[A2]</sup>
 
-The ascending bonding curve mathematically guarantees that early acquirers can achieve positive ROI through serving.
+~~The ascending bonding curve mathematically guarantees that early acquirers can achieve positive ROI through serving.~~ <sup>[A2]</sup>
 
 ---
 
@@ -169,13 +178,15 @@ The ascending bonding curve mathematically guarantees that early acquirers can a
 
 | Tool | Description |
 |------|-------------|
-| `path402_discover` | Probe a $address for pricing, supply, revenue model, and nested paths |
+| `path402_discover` | Probe a $address for ~~pricing~~ <sup>[A3]</sup>, supply, ~~revenue model~~ <sup>[A2]</sup>, and nested paths |
 | `path402_batch_discover` | Discover multiple $addresses in a single call |
-| `path402_evaluate` | Assess ROI viability before purchasing |
-| `path402_economics` | Deep financial analysis: breakeven, projections, scenarios |
-| `path402_price_schedule` | View how price changes across supply levels |
+| `path402_evaluate` | ~~Assess ROI viability before purchasing~~ <sup>[A2]</sup> |
+| `path402_economics` | ~~Deep financial analysis: breakeven, projections, scenarios~~ <sup>[A2]</sup> |
+| `path402_price_schedule` | ~~View how price changes across supply levels~~ <sup>[A3]</sup> |
 
 #### path402_discover
+
+~~The output below includes path-token pricing and a revenue split.~~ <sup>[A3]</sup> The example below is kept as a record only; the amendment applies to all of it.
 
 ```javascript
 // Input
@@ -212,6 +223,8 @@ The ascending bonding curve mathematically guarantees that early acquirers can a
 
 #### path402_evaluate
 
+~~The output below includes ROI projections and a buy recommendation.~~ <sup>[A2]</sup> The example below is kept as a record only; the amendment applies to all of it.
+
 ```javascript
 // Input
 {
@@ -240,13 +253,15 @@ The ascending bonding curve mathematically guarantees that early acquirers can a
 
 | Tool | Description |
 |------|-------------|
-| `path402_acquire` | Purchase tokens and receive gated content |
+| `path402_acquire` | ~~Purchase tokens and receive gated content~~ <sup>[A3]</sup> |
 | `path402_set_budget` | Configure agent spending parameters |
-| `path402_wallet` | View balance, holdings, and net financial position |
+| `path402_wallet` | View balance, holdings, ~~and net financial position~~ <sup>[A2]</sup> |
 | `path402_transfer` | Transfer tokens to another address |
 | `path402_history` | View transaction history |
 
 #### path402_acquire
+
+~~The output below shows a path-token purchase.~~ <sup>[A3]</sup> The example below is kept as a record only; the amendment applies to all of it.
 
 ```javascript
 // Input
@@ -273,6 +288,8 @@ The ascending bonding curve mathematically guarantees that early acquirers can a
 
 #### path402_wallet
 
+~~The output below includes holding values, profit and loss, and serving revenue.~~ <sup>[A2]</sup> The example below is kept as a record only; the amendment applies to all of it.
+
 ```javascript
 // Output
 {
@@ -293,15 +310,17 @@ The ascending bonding curve mathematically guarantees that early acquirers can a
 }
 ```
 
-### Serving & Revenue
+### Serving ~~& Revenue~~ <sup>[A2]</sup>
 
 | Tool | Description |
 |------|-------------|
-| `path402_serve` | Distribute content and earn revenue |
+| `path402_serve` | Distribute content ~~and earn revenue~~ <sup>[A2]</sup> |
 | `path402_servable` | List all content the agent can serve |
-| `path402_register` | Register a new $address as issuer |
+| `path402_register` | ~~Register a new $address as issuer~~ <sup>[A3]</sup> |
 
 #### path402_serve
+
+~~The output below includes revenue earned per serve.~~ <sup>[A2]</sup> The example below is kept as a record only; the amendment applies to all of it.
 
 ```javascript
 // Input
@@ -322,6 +341,8 @@ The ascending bonding curve mathematically guarantees that early acquirers can a
 ```
 
 #### path402_servable
+
+~~The output below includes potential serving revenue.~~ <sup>[A2]</sup> The example below is kept as a record only; the amendment applies to all of it.
 
 ```javascript
 // Output
@@ -414,7 +435,7 @@ The ascending bonding curve mathematically guarantees that early acquirers can a
 
 ### 1. Content Discovery Agent
 
-Agent explores the $402 namespace, discovering valuable content:
+Agent explores the $402 namespace, discovering valuable content. ~~Step 3 buys "undervalued" path tokens.~~ <sup>[A3]</sup>
 
 ```
 1. path402_batch_discover(["$news.com", "$research.org", "$data.io"])
@@ -445,9 +466,9 @@ Agent gathers information from paywalled sources:
 4. Compile research using acquired content
 ```
 
-### 4. Revenue-Generating Agent
+### ~~4. Revenue-Generating Agent~~ <sup>[A2]</sup>
 
-Agent that pays for itself:
+~~Agent that pays for itself:~~ <sup>[A2]</sup> The steps below are kept as a record only; the amendment applies to all of them.
 
 ```
 1. path402_acquire() tokens at low prices
@@ -474,27 +495,29 @@ BSV is the settlement layer. Payments from other chains are verified and inscrib
 
 ## API Reference
 
+Since 18 Nov 2026, path402.com answers 410 to its `/api` routes except a read-only `GET /api/token/onchain`. The tables below are kept as a record.
+
 ### PATH402.com Endpoints
 
-**$PATH402 Token** (PATH402's own token)
+~~**$PATH402 Token** (PATH402's own token)~~ <sup>[A4]</sup>
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/api/token/stats` | GET | $PATH402 statistics & pricing |
-| `/api/token/buy` | POST | Acquire $PATH402 tokens |
-| `/api/token/holding` | GET | User's $PATH402 holdings |
+| ~~`/api/token/stats`~~ | ~~GET~~ | ~~$PATH402 statistics & pricing~~ <sup>[A4]</sup> |
+| ~~`/api/token/buy`~~ | ~~POST~~ | ~~Acquire $PATH402 tokens~~ <sup>[A4]</sup> |
+| ~~`/api/token/holding`~~ | ~~GET~~ | ~~User's $PATH402 holdings~~ <sup>[A4]</sup> |
 
-**Multi-Tenant Marketplace** (any $address)
+~~**Multi-Tenant Marketplace** (any $address)~~ <sup>[A3]</sup>
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
-| `/api/tokens` | GET | List all registered tokens |
-| `/api/tokens` | POST | Register new $address |
-| `/api/tokens/[address]` | GET | Token details + price schedule |
-| `/api/tokens/[address]` | POST | Acquire tokens |
-| `/api/tokens/holdings` | GET | User's holdings (all tokens) |
-| `/api/tokens/transfer` | POST | Transfer tokens |
-| `/api/tokens/history` | GET | Transaction history |
+| ~~`/api/tokens`~~ | ~~GET~~ | ~~List all registered tokens~~ |
+| ~~`/api/tokens`~~ | ~~POST~~ | ~~Register new $address~~ |
+| ~~`/api/tokens/[address]`~~ | ~~GET~~ | ~~Token details + price schedule~~ |
+| ~~`/api/tokens/[address]`~~ | ~~POST~~ | ~~Acquire tokens~~ |
+| ~~`/api/tokens/holdings`~~ | ~~GET~~ | ~~User's holdings (all tokens)~~ |
+| ~~`/api/tokens/transfer`~~ | ~~POST~~ | ~~Transfer tokens~~ |
+| ~~`/api/tokens/history`~~ | ~~GET~~ | ~~Transaction history~~ |
 
 **x402 Facilitator** (payment verification)
 
@@ -539,7 +562,7 @@ npm run build
 ### v1.0.0 (Current)
 
 - ✅ 10 core tools
-- ✅ ascending bonding curve pricing
+- ✅ ~~ascending bonding curve pricing~~ <sup>[A3]</sup>
 - ✅ Budget management
 - ✅ Simulated acquisition/serving
 
@@ -589,7 +612,7 @@ git push origin feature/your-feature
 
 - **Website**: [path402.com](https://path402.com)
 - **Whitepaper**: [path402.com/whitepaper](https://path402.com/whitepaper)
-- **Exchange**: [path402.com/exchange](https://path402.com/exchange)
+- ~~**Exchange**: path402.com/exchange~~ <sup>[A3]</sup>
 - **Documentation**: [path402.com/docs](https://path402.com/docs)
 - **GitHub**: [github.com/b0ase/path402](https://github.com/b0ase/path402)
 

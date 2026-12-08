@@ -1,12 +1,19 @@
 # Ticket Stamp Chain Specification
 
+> **Research archive — retired 8 December 2026.** Kept as a record of the research. Nothing here is offered. Amendments:
+>
+> 1. Amendment 1, 8 Dec 2026: PATH402 is retired. This document is kept as a record of the research. Nothing in it is offered or sold.
+> 2. Amendment 2, 8 Dec 2026: Staking, dividends, revenue sharing and serving rewards are retired. No shares, equity, ownership, returns or investment of any kind are offered. Lines that said otherwise are struck through and marked [A2].
+> 3. Amendment 3, 8 Dec 2026: Path tokens and domain tokens are retired. Lines that offered them are struck through and marked [A3].
+> 4. Amendment 4, 8 Dec 2026: $402 is a mined PoW20 BSV-21 token. It carries no rights. Lines that promoted it, including anything about its price, value, scarcity, distribution or prospects, are struck through and marked [A4].
+
 **Version:** 1.0.0  
 **Status:** Draft  
 **Date:** February 5, 2026
 
 ## Abstract
  
- This specification defines the Ticket Stamp Chain mechanism for the $402 protocol. Stamp chains create a cryptographically verifiable provenance trail for each ticket. Each stamp implies validation work performed by an indexer (staked node), creating a trust layer that enables decentralized content serving.
+ This specification defines the Ticket Stamp Chain mechanism for the $402 protocol. Stamp chains create a cryptographically verifiable provenance trail for each ticket. Each stamp implies validation work performed by an indexer ~~(staked node)~~ <sup>[A2]</sup>, creating a trust layer that enables decentralized content serving.
  
  ## Motivation
  
@@ -17,11 +24,11 @@
  1.  **Trust Gap**: Fresh tickets have no provenance.
  2.  **Service Quality**: Users need high-performance nodes to serve content.
  
- ### The Staking Solution
+ ### ~~The Staking Solution~~ <sup>[A2]</sup>
  
- 1.  **Indexers are Stakers**: To serve content, nodes must buy and stake the creator's token.
+ 1.  ~~**Indexers are Stakers**: To serve content, nodes must buy and stake the creator's token.~~ <sup>[A2]</sup>
  2.  **Proof of Serve**: Stamp chains prove that a node is actively validating and serving content.
- 3.  **Dividends**: Stakers who actively serve (as proven by stamps) earn dividends from the issuer's revenue.
+ 3.  ~~**Dividends**: Stakers who actively serve (as proven by stamps) earn dividends from the issuer's revenue.~~ <sup>[A2]</sup>
  
  ## Architecture
  
@@ -61,13 +68,13 @@
    └─ Creator: 1000 sats (100%)
  ```
  
- ### Indexer Incentive: Dividends
+ ### ~~Indexer Incentive: Dividends~~ <sup>[A2]</sup>
  
- Indexers (Nodes) generate revenue by:
- 1. **Buying** the token they wish to serve.
- 2. **Staking** it to join the registry.
- 3. **Serving** content to accumulate "Stamps" (Proof of Serve).
- 4. **Earning** dividends paid by the issuer to verified stakers.
+ ~~Indexers (Nodes) generate revenue by:~~ <sup>[A2]</sup>
+ 1. ~~**Buying** the token they wish to serve.~~ <sup>[A2]</sup>
+ 2. ~~**Staking** it to join the registry.~~ <sup>[A2]</sup>
+ 3. ~~**Serving** content to accumulate "Stamps" (Proof of Serve).~~ <sup>[A2]</sup>
+ 4. ~~**Earning** dividends paid by the issuer to verified stakers.~~ <sup>[A2]</sup>
  
  ## Protocol Flow
  
@@ -144,7 +151,7 @@ Ticket now has 2-stamp chain
  Ticket now has 3-stamp chain (validated by 2 different indexers)
  ```
  
- ### 4. Secondary Market Trading
+ ### 4. ~~Secondary Market Trading~~ <sup>[A3]</sup>
  
  ```
  Bob decides to sell his ticket
@@ -382,7 +389,7 @@ Ticket now has 2-stamp chain
  1. Stamps must include `blockHeight`
  2. Any client can re-validate stamp against blockchain
  3. Disputed stamps damage indexer reputation permanently
- 4. Economic disincentive: indexer loses future revenue (dividends)
+ 4. ~~Economic disincentive: indexer loses future revenue (dividends)~~ <sup>[A2]</sup>
  
  ### Preventing Chain Forgery
  
@@ -480,6 +487,8 @@ Ticket now has 2-stamp chain
  
  Creators optimize for stamp accumulation:
  
+~~(Retired.)~~ <sup>[A3]</sup> The resale-premium chain in the block below is kept as a record and is struck in full.
+
  ```
  Create viral content
    ↓
@@ -494,12 +503,14 @@ Ticket now has 2-stamp chain
  More revenue per ticket sold
  ```
  
- **Effect**: Economic alignment between quality content and revenue
+ ~~**Effect**: Economic alignment between quality content and revenue~~ <sup>[A3]</sup>
  
- ### 5. Secondary Market Liquidity
+ ### 5. ~~Secondary Market Liquidity~~ <sup>[A3]</sup>
  
  Pre-stamped tickets trade at different prices:
  
+~~(Retired.)~~ <sup>[A3]</sup> The ticket prices in the block below are kept as a record and are struck in full.
+
  ```
  Fresh ticket (0 stamps):        1000 sats
  Lightly-used (5 stamps):         950 sats (discount for no trust)
@@ -507,7 +518,7 @@ Ticket now has 2-stamp chain
  Viral hit (1000+ stamps):       1500 sats (premium for popularity)
  ```
  
- **Effect**: Market-based pricing replaces central curation
+ ~~**Effect**: Market-based pricing replaces central curation~~ <sup>[A3]</sup>
  
  ## Implementation Considerations
  
@@ -633,18 +644,22 @@ Ticket now has 2-stamp chain
  
  ### 3. Stamp NFTs
  
- Particularly valuable stamp chains could be NFT-ized:
+ ~~Particularly valuable stamp chains could be NFT-ized:~~ <sup>[A3]</sup>
  
+~~(Retired.)~~ <sup>[A3]</sup> The block below is kept as a record and is struck in full.
+
  ```
  Ticket to first-ever $402 video (stamp chain showing historical usage)
    → Collectible NFT
    → Sold at premium for historical value
  ```
  
- ### 4. Fractional Stamp Ownership
+ ### 4. ~~Fractional Stamp Ownership~~ <sup>[A2]</sup>
  
- Popular content's stamp revenue could be fractionalized:
+ ~~Popular content's stamp revenue could be fractionalized:~~ <sup>[A2]</sup>
  
+~~(Retired.)~~ <sup>[A2]</sup> The block below (dividend yields, passive income, speculation) is kept as a record and is struck in full.
+
  ```
  Own 1% of all dividend yields from fred.com/$video
    → Passive income from indexer work
@@ -655,13 +670,13 @@ Ticket now has 2-stamp chain
  
  Stamp chains solve the indexer incentive problem through pure Bitcoin economics, creating a self-sustaining network where:
  
- 1. **Indexers profit** from staker dividends
- 2. **Creators profit** from ticket sales AND trust premium accumulation
+ 1. ~~**Indexers profit** from staker dividends~~ <sup>[A2]</sup>
+ 2. ~~**Creators profit** from ticket sales AND trust premium accumulation~~ <sup>[A3]</sup>
  3. **Users benefit** from faster validation and better content discovery
- 4. **Network grows** through viral memecoin dynamics
+ 4. ~~**Network grows** through viral memecoin dynamics~~ <sup>[A4]</sup>
  5. **No bootstrap token needed** - pure BSV economics
  
- The stamp chain is the missing piece that makes $402 economically viable at web scale.
+ ~~The stamp chain is the missing piece that makes $402 economically viable at web scale.~~ <sup>[A4]</sup>
 
 ---
 

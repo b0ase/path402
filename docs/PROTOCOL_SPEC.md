@@ -1,5 +1,12 @@
 # $402 Protocol Specification: Proof-of-Indexing Hash-to-Mint Tokens
 
+> **Research archive — retired 8 December 2026.** Kept as a record of the research. Nothing here is offered. Amendments:
+>
+> 1. Amendment 1, 8 Dec 2026: PATH402 is retired. This document is kept as a record of the research. Nothing in it is offered or sold.
+> 2. Amendment 2, 8 Dec 2026: Staking, dividends, revenue sharing and serving rewards are retired. No shares, equity, ownership, returns or investment of any kind are offered. Lines that said otherwise are struck through and marked [A2].
+> 3. Amendment 3, 8 Dec 2026: Path tokens and domain tokens are retired. Lines that offered them are struck through and marked [A3].
+> 4. Amendment 4, 8 Dec 2026: $402 is a mined PoW20 BSV-21 token. It carries no rights. Lines that promoted it, including anything about its price, value, scarcity, distribution or prospects, are struck through and marked [A4].
+
 Richard Boase (richard@b0ase.com)
 
 ## Abstract
@@ -36,7 +43,7 @@ BRC-116 solves these problems by:
 3. **Creating a permanent on-chain audit trail** of all claimed network activity
 4. **Using L2 gossip consensus** to verify work honesty, with economic penalties for dishonesty
 
-The result is a self-sustaining overlay network where running a node is profitable, honesty is economically rational, and no centralized indexer is required.
+The result is a self-sustaining overlay network where ~~running a node is profitable~~ <sup>[A4]</sup>, honesty is economically rational, and no centralized indexer is required.
 
 ## Specification
 
@@ -338,14 +345,14 @@ A node that fails to respond to a `WORK_CHALLENGE` within 30 seconds loses reput
 
 | Miner Behavior | On-Chain Outcome | L2 Outcome | Net Result |
 |----------------|-----------------|------------|------------|
-| Valid PoW + honest work | Tokens minted | Full peer trust | Profitable: mining income + marketplace access |
+| Valid PoW + honest work | Tokens minted | Full peer trust | ~~Profitable: mining income + marketplace access~~ <sup>[A4]</sup> |
 | Valid PoW + fake work | Tokens minted | Peers reject, banned | Unprofitable: tokens minted but cannot sell, no marketplace |
 | Valid PoW + empty/trivial work | Tokens minted | Reduced reputation | Marginal: tokens minted but deprioritized by peers |
 | Invalid PoW | Transaction rejected by Transaction Processors | N/A | No tokens, wasted computation |
 
 **Terminology note:** In BSV, Transaction Processors (TPs) validate scripts and enforce consensus rules, rejecting invalid or double-spend attempts from the mempool. Miners package TP-validated transactions into blocks via Proof-of-Work. BRC-116's L1 security depends on both: TPs enforce the contract's spending conditions (PoW validity, supply checks, output integrity), and miners provide finality by including the valid transaction in a block.
 
-The key economic insight: **$402 tokens are only valuable if you can trade them.** Trading happens on the L2 overlay network, where your reputation determines your access to trading partners. A miner who cheats on work commitments can mint tokens but has no market for them.
+~~The key economic insight: **$402 tokens are only valuable if you can trade them.**~~ <sup>[A4]</sup> Trading happens on the L2 overlay network, where your reputation determines your access to trading partners. A miner who cheats on work commitments can mint tokens but has no market for them.
 
 **OPEN QUESTION 5: Can the economic penalty for fake work be strengthened?**
 
@@ -421,7 +428,7 @@ The following parameters are recommended for the initial deployment of a BRC-116
 | `max` | 21,000,000 | Familiar supply cap, sufficient for large networks |
 | `lim` | 1,000 | Balanced: not so large that early miners dominate, not so small that mining is unrewarding |
 | `difficulty` | 5 (leading zero bytes) | ~1 in 1,048,576 per hash. CPU-mineable on commodity hardware. |
-| `halvingInterval` | 10,500 | With 1 mint/minute target: first halving after ~7.3 days. Fast enough to create scarcity. |
+| `halvingInterval` | 10,500 | With 1 mint/minute target: first halving after ~7.3 days. ~~Fast enough to create scarcity.~~ <sup>[A4]</sup> |
 | `decimals` | 0 | Whole tokens. Simplifies contract logic. |
 
 These values are recommendations. Deployers MAY choose different parameters.
@@ -484,7 +491,7 @@ The reference contract has been compiled using sCrypt compiler v1.20.0. Results:
 
 For comparison, a minimal `anyonecanmint` BSV20V2 contract (no PoW, no custom logic) compiles to 22.81 KB. The 23 KB base cost is inherent to the BSV-21 Ordinal inscription library and is shared by all deployed BSV-21 HTM tokens on mainnet.
 
-At BSV's standard fee rate of 0.5 sat/byte, each mint transaction costs approximately 15,000 sats (~$0.01 USD) including inputs, outputs, and fees. This is economically viable for CPU mining at any non-zero $402 token price.
+At BSV's standard fee rate of 0.5 sat/byte, each mint transaction costs approximately 15,000 sats (~$0.01 USD) including inputs, outputs, and fees. ~~This is economically viable for CPU mining at any non-zero $402 token price.~~ <sup>[A4]</sup>
 
 The 24 KB script is well within BSV's miner relay limits (~10 MB typical) and poses no propagation or validation concerns.
 
