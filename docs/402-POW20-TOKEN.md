@@ -1,5 +1,12 @@
 # $402 PoW20 Token: Indexer Incentive Economics
 
+> **Research archive — retired 8 December 2026.** Kept as a record of the research. Nothing here is offered. Amendments:
+>
+> 1. Amendment 1, 8 Dec 2026: PATH402 is retired. This document is kept as a record of the research. Nothing in it is offered or sold.
+> 2. Amendment 2, 8 Dec 2026: Staking, dividends, revenue sharing and serving rewards are retired. No shares, equity, ownership, returns or investment of any kind are offered. Lines that said otherwise are struck through and marked [A2].
+> 3. Amendment 3, 8 Dec 2026: Path tokens and domain tokens are retired. Lines that offered them are struck through and marked [A3].
+> 4. Amendment 4, 8 Dec 2026: $402 is a mined PoW20 BSV-21 token. It carries no rights. Lines that promoted it, including anything about its price, value, scarcity, distribution or prospects, are struck through and marked [A4].
+
 > **Status**: Design Draft  
 > **Date**: 2026-02-05  
 > **Built On**: BSV PoW20 Standard, BRC-62 (BEEF), UHRP Overlay Network
@@ -174,6 +181,8 @@ function adjustDifficulty(recentSolutions, elapsedTime) {
 
 ### Payment Flow
 
+~~(Retired.)~~ <sup>[A2]</sup> Step 5 in the flow below (divvyd pro-rata payouts to token holders) is kept as a record and is struck in full.
+
 ```
    ┌──────────────────────────────────────────────────────────────────┐
    │                       COMPLETE FLOW                              │
@@ -208,7 +217,9 @@ function adjustDifficulty(recentSolutions, elapsedTime) {
       └── Transaction fees for facilitating
 ```
 
-### Staking & Reputation (Future)
+### ~~Staking & Reputation (Future)~~ <sup>[A2]</sup>
+
+~~(Retired.)~~ <sup>[A2]</sup> The staking levels below are kept as a record and are struck in full.
 
 ```
 Level 1: New Indexer      → Base rewards
@@ -297,8 +308,8 @@ Proof expiry: Claims must be made within 144 blocks
 The $402 PoW20 token creates a self-sustaining economy for the Path402 overlay network:
 
 - **Indexers earn** by doing useful work
-- **Content creators earn** through dividend distribution
-- **Token holders** can stake for enhanced rewards
+- ~~**Content creators earn** through dividend distribution~~ <sup>[A2]</sup>
+- ~~**Token holders** can stake for enhanced rewards~~ <sup>[A2]</sup>
 - **No securities risk** because distribution is purely work-based
 
 This aligns with BSV's vision of **"earn by doing, not by holding"** and builds on proven standards (PoW20, BEEF, UHRP).
@@ -312,5 +323,5 @@ This aligns with BSV's vision of **"earn by doing, not by holding"** and builds 
 - Proof-of-Indexing: validate payments, host content, relay data
 - Uses BEEF (BRC-62) for SPV verification
 - Uses UHRP for content addressing
-- Integrates with divvyd for dividend distribution
+- ~~Integrates with divvyd for dividend distribution~~ <sup>[A2]</sup>
 - Avoids securities classification through fair distribution

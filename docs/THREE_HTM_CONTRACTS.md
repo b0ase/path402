@@ -1,5 +1,12 @@
 # Three HTM Contracts: $401, $402, $403
 
+> **Research archive — retired 8 December 2026.** Kept as a record of the research. Nothing here is offered. Amendments:
+>
+> 1. Amendment 1, 8 Dec 2026: PATH402 is retired. This document is kept as a record of the research. Nothing in it is offered or sold.
+> 2. Amendment 2, 8 Dec 2026: Staking, dividends, revenue sharing and serving rewards are retired. No shares, equity, ownership, returns or investment of any kind are offered. Lines that said otherwise are struck through and marked [A2].
+> 3. Amendment 3, 8 Dec 2026: Path tokens and domain tokens are retired. Lines that offered them are struck through and marked [A3].
+> 4. Amendment 4, 8 Dec 2026: $402 is a mined PoW20 BSV-21 token. It carries no rights. Lines that promoted it, including anything about its price, value, scarcity, distribution or prospects, are struck through and marked [A4].
+
 > **Status**: Architecture Specification
 > **Date**: 2026-03-24
 > **Context**: $402 HTM contract exists and works. $401 and $403 do not yet exist.
@@ -44,13 +51,13 @@ All three contracts share the same mechanical foundation (sCrypt BSV20V2, PoW mi
 - Uptime (heartbeat signatures + response latency)
 
 **What $402 blanks become:**
-Content tickets. A creator spends $402 tokens to mint content tokens like `$MV_RAZOR_KISSES`. The $402 is consumed — it becomes the substrate of the content ticket. This creates endogenous demand: more content published → more $402 consumed → deflationary pressure → mining is profitable.
+Content tickets. A creator spends $402 tokens to mint content tokens like `$MV_RAZOR_KISSES`. The $402 is consumed — it becomes the substrate of the content ticket. ~~This creates endogenous demand: more content published → more $402 consumed → deflationary pressure → mining is profitable.~~ <sup>[A4]</sup>
 
 ### Path402Mint Contract ✅ BUILT
 
 **File**: `packages/htm/src/contracts/path402-mint.ts` — `Path402Mint extends BSV20V2`
 
-This is the **content ticket** contract (not the HTM mining contract). Each piece of content deploys its own instance. Users pay BSV on a sqrt-decay bonding curve to mint content tokens. Revenue splits between issuer and dividend pool.
+This is the **content ticket** contract (not the HTM mining contract). Each piece of content deploys its own instance. ~~Users pay BSV on a sqrt-decay bonding curve to mint content tokens.~~ <sup>[A3]</sup> ~~Revenue splits between issuer and dividend pool.~~ <sup>[A2]</sup>
 
 ---
 
@@ -214,7 +221,7 @@ Each HTM contract has its own gossip network where peers validate work commitmen
 | $402 | `$402/tokens/v1` | Content indexing, UHRP hosting, peer relay, uptime |
 | $403 | `$403/compliance/v1` | Jurisdiction checks, KYC relay, accreditation, transfer compliance |
 
-ClawMiner runs all three miners concurrently. Adaptive resource allocation based on which token is most profitable to mine right now.
+ClawMiner runs all three miners concurrently. ~~Adaptive resource allocation based on which token is most profitable to mine right now.~~ <sup>[A4]</sup>
 
 ```
 ClawMiner
@@ -230,6 +237,8 @@ ClawMiner
 
 ### $401: Identity
 
+~~(Retired.)~~ <sup>[A4]</sup> The last line of the block below (demand making mining profitable) is kept as a record and is struck.
+
 ```
 Miner does identity verification work
   → earns $401 blanks
@@ -243,6 +252,8 @@ More people need identities → more $401 demand → mining is profitable
 ```
 
 ### $402: Content
+
+~~(Retired.)~~ The last lines of the block below (revenue flowing to ticket holders <sup>[A2]</sup>, demand making mining profitable <sup>[A4]</sup>) are kept as a record and are struck.
 
 ```
 Miner does content indexing work
@@ -260,6 +271,8 @@ More content published → more $402 demand → mining is profitable
 ```
 
 ### $403: Securities
+
+~~(Retired.)~~ <sup>[A4]</sup> The last line of the block below (demand making mining profitable) is kept as a record and is struck.
 
 ```
 Miner does compliance verification work
@@ -338,11 +351,11 @@ Enforce the dependency chain.
 | $402 | Index content | Music videos, images, access passes | Content creators |
 | $403 | Verify compliance | Shares, bonds, royalty splits | Securities issuers |
 
-All three tokens: 21M supply, PoW mined, no pre-mine, consumed when used. Demand is endogenous — the network creates its own demand by requiring blanks for every action.
+All three tokens: 21M supply, PoW mined, no pre-mine, consumed when used. ~~Demand is endogenous — the network creates its own demand by requiring blanks for every action.~~ <sup>[A4]</sup>
 
-**The flywheel**: More activity → more blanks consumed → price rises → mining is profitable → more miners → more capacity → more activity.
+~~**The flywheel**: More activity → more blanks consumed → price rises → mining is profitable → more miners → more capacity → more activity.~~ <sup>[A4]</sup>
 
-**ClawMiner is the hardware**. One device, three revenue streams. $402 per device.
+**ClawMiner is the hardware**. ~~One device, three revenue streams.~~ <sup>[A2]</sup> $402 per device.
 
 ---
 
